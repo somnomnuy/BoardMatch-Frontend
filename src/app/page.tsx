@@ -79,7 +79,7 @@ export default function Home() {
             variants={buttonVariants}
           >
             <Link
-              href="/game"
+              href="/experience"
               className="group flex flex-col items-center justify-center 
                          bg-pink-100 rounded-2xl w-[12rem] p-4 mt-[4rem] 
                          shadow-lg hover:bg-pink-200 hover:scale-[1.05] transition-all duration-200"

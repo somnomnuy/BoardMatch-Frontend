@@ -15,12 +15,12 @@ export default function Navbar() {
         </a>
 
         {/* เมนู */}
-        <ul className="flex space-x-6 text-white">
+        <ul className="flex space-x-6 text-white font-serif">
           <li>
-            <a href="/" className="hover:underline">Home</a>
+            <a href="/" className="hover:underline ">Home</a>
           </li>
           <li>
-            <a href="/about" className="hover:underline">About</a>
+            <a href="/about" className="hover:underline ">About</a>
           </li>
         </ul>
       </div>

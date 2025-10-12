@@ -200,7 +200,7 @@ export default function GamePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <select className="w-64 bg-purple-100 text-purple-800 p-2 rounded-2xl text-center shadow-lg"
+              <select className="w-64 font-serif bg-purple-100 text-purple-800 p-2 rounded-2xl text-center shadow-lg"
                 onChange={(e) => setSelectedChoice(e.target.value)}
                 value={selectedChoice}
               >
@@ -209,7 +209,7 @@ export default function GamePage() {
               </select>
               <button onClick={handleChoiceSubmit}
                 disabled={!selectedChoice}
-                className={`bg-pink-100 mt-5 shadow-lg text-purple-800 py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150 ${!selectedChoice ? 'opacity-50 cursor-not-allowed' : 'hover:bg-pink-200'}`}>
+                className={`bg-pink-100 mt-5 shadow-lg font-serif text-purple-800 py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150 ${!selectedChoice ? 'opacity-50 cursor-not-allowed' : 'hover:bg-pink-200'}`}>
                 Confirm Choice
               </button>
             </motion.div>
@@ -223,11 +223,11 @@ export default function GamePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <div className="relative w-full h-6">
+              <div className="relative w-full h-6 font-serif">
                 {/* ... Slider labels ... */}
-                <span className="absolute left-0 top-0 text-white font-bold">Easy</span>
-                <span className="absolute left-1/2 top-0 transform -translate-x-1/2 text-white font-bold">Medium</span>
-                <span className="absolute right-0 top-0 text-white font-bold">Complex</span>
+                <span className="absolute left-0 top-0 text-white ">Easy</span>
+                <span className="absolute left-1/2 top-0 transform -translate-x-1/2 text-white ">Medium</span>
+                <span className="absolute right-0 top-0 text-white ">Complex</span>
 
                 <input
                   type="range"
@@ -237,7 +237,7 @@ export default function GamePage() {
               </div>
 
               <button onClick={() => handleAnswer(sliderValue)}
-                className="bg-pink-100 hover:bg-pink-200 text-purple-800 shadow-lg py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150 mt-15"
+                className="bg-pink-100 font-serif hover:bg-pink-200 text-purple-800 shadow-lg py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150 mt-15"
               >
                 Submit
               </button>
@@ -247,7 +247,7 @@ export default function GamePage() {
           {/* Two-side Slider */}
           {currentQuestion.type===QuestionType.twoSideSlide && currentQuestion.SliderSetting && (
             <motion.div 
-              className="flex flex-col items-center w-full max-w-md space-y-4 mt-8"
+              className="flex flex-col items-center w-full font-serif max-w-md space-y-4 mt-8"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
@@ -266,9 +266,9 @@ export default function GamePage() {
                   );
                 }}
               />
-              <div className="text-lg font-bold">{rangeValues[0]} - {rangeValues[1]} Players</div>
+              <div className="text-lg font-serif">{rangeValues[0]} - {rangeValues[1]} Players</div>
               <button onClick={() => handleAnswer([Number(rangeValues[0]), Number(rangeValues[1])])}
-                className="bg-pink-100 mt-15 shadow-lg hover:bg-pink-200 text-purple-800 py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150"
+                className="bg-pink-100 mt-15 font-serif shadow-lg hover:bg-pink-200 text-purple-800 py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150"
               >
                 Confirm
               </button>
@@ -283,24 +283,24 @@ export default function GamePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <div className="flex space-x-4">
+              <div className="flex space-x-4 font-serif">
                 {currentQuestion.InputSetting.inputs.map((input,i)=>(
                   <div key={i} className="flex flex-col items-center">
-                      <span className="text-sm font-light text-white/80 mb-1">
+                      <span className="text-sm font-light text-white mb-1">
                           {input.name === 'hours' ? 'Hours' : 'Minutes'}
                       </span>
                     <input name={input.name} type="number" min="0" max={input.name === 'hours' ? '99' : '59'} placeholder={input.placeholder} maxLength={input.maxLength}
                       value={inputValues[input.name as keyof typeof inputValues]} onChange={handleInputChange}
-                      className="w-16 bg-white text-purple-800 p-2 rounded-2xl text-center focus:outline-none appearance-none shadow-md"
+                      className="w-16 bg-white font-serif text-purple-800 p-2 rounded-2xl text-center focus:outline-none appearance-none shadow-md"
                     />
                   </div>
                 ))}
               </div>
               
-              {playtimeError && <span className="text-red-600 font-bold text-sm">{playtimeError}</span>}
+              {playtimeError && <span className="text-red-500 text-sm font-serif">{playtimeError}</span>}
 
               <button onClick={handleSubmitWrite}
-                className="bg-pink-100 mt-5 shadow-lg hover:bg-pink-200 text-purple-800 py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150">
+                className="bg-pink-100 font-serif mt-5 shadow-lg hover:bg-pink-200 text-purple-800 py-2 px-6 rounded-2xl transition-colors hover:scale-[1.03] duration-150">
                 {currentQuestion.InputSetting.buttonText}
               </button>
             </motion.div>
@@ -314,16 +314,16 @@ export default function GamePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <input type="number" placeholder="Enter your age..." value={age} onChange={handleAgeChange} min={0} max={99}
-                className="w-64 bg-white text-purple-800 p-2 rounded-2xl text-center focus:outline-none appearance-none shadow-md"
+              <input type="number" placeholder="Enter player age..." value={age} onChange={handleAgeChange} min={0} max={99}
+                className="w-64 bg-white font-serif text-purple-800 p-2 rounded-2xl text-center focus:outline-none appearance-none shadow-md"
               />
-              {ageError && <span className="text-red-500 text-sm">{ageError}</span>}
+              {ageError && <span className="text-red-500 text-sm font-serif">{ageError}</span>}
               <button onClick={() => {
                 if (!age || parseInt(age) === 0) { setAgeError('Please enter your age.'); return; } 
                 setAgeError('');
                 handleAnswer(age);
               }}
-              className="bg-pink-100 hover:bg-pink-200 text-purple-800 py-2 px-6 shadow-lg rounded-2xl transition-colors hover:scale-[1.03] duration-150 mt-5">
+              className="bg-pink-100 font-serif hover:bg-pink-200 text-purple-800 py-2 px-6 shadow-lg rounded-2xl transition-colors hover:scale-[1.03] duration-150 mt-5">
                 Submit
               </button>
             </motion.div>

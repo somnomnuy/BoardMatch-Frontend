@@ -1,7 +1,7 @@
 "use client"; // ✅ ต้องมีถ้าใช้ useRouter
 import { Club } from "lucide-react";
 import gamesData from "./test.json";
-import Navbar from "./Navbar";
+
 import { useRouter } from "next/navigation"; // ✅ เพิ่ม
 
 type Game = {
@@ -19,9 +19,7 @@ export default function FromUrExperiencePage({
 
   return (
     <div className="relative flex flex-col items-center justify-center h-screen bg-gradient-to-b from-purple-400 to-pink-300 text-white px-4">
-      
-      {/* ✅ Navbar ด้านบน */}
-      <Navbar />
+    
 
       {/* หัวข้อ */}
       <h1 className="font-serif text-4xl md:text-4xl tracking-wide mb-6 text-center mt-20">

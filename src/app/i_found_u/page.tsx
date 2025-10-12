@@ -17,11 +17,7 @@ export default function FromUrExperiencePage({ games = [] }: Props) {
 
   return (
     <div className="relative flex flex-col items-center justify-center h-screen bg-gradient-to-b from-purple-400 to-pink-300 text-white px-4">
-      {/* ไอคอน + ชื่อด้านบนซ้าย */}
-      <div className="absolute top-3 left-3 flex items-center gap-2">
-        <Club className="w-6 h-6" />
-        <span className="font-serif font-bold text-xl">Boardmatch</span>
-      </div>
+      
 
       {/* หัวข้อ */}
       <h1 className="font-serif text-4xl tracking-wide mb-6 text-center">
