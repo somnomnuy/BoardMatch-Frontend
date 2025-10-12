@@ -16,8 +16,9 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col items-center justify-center">
+       
         <Link
-          href="/game"
+          href="/experience"
           className="flex flex-col items-center justify-center bg-pink-200 rounded-md w-[12rem] p-4 mt-[4rem] hover:bg-pink-300 hover:cursor-pointer transition-colors"
         >
           <div>
@@ -27,7 +28,7 @@ export default function Home() {
       </div>
 
       <div className="mt-12">
-        <a href ="/about" className="text-white font-serif">about us</a>
+        <a href="/about" className="text-white font-serif">about us</a>
       </div>
     </div>
   );

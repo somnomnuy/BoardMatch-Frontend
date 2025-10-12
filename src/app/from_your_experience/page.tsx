@@ -1,34 +1,30 @@
+"use client"; // ✅ ต้องมีถ้าใช้ useRouter
 import { Club } from "lucide-react";
-import gamesData from "./test.json"; // ✅ ดึง JSON
+import gamesData from "./test.json";
+import Navbar from "./Navbar";
+import { useRouter } from "next/navigation"; // ✅ เพิ่ม
 
 type Game = {
-  boardgame: string; // ปรับชื่อให้ตรงกับ JSON
+  boardgame: string;
   categories: string;
   url: string;
 };
 
-type Props = {
-  games?: Game[]; 
-  onTryAgain?: () => void;
-  onOkay?: () => void;
-};
-
 export default function FromUrExperiencePage({
-  games = gamesData, // ✅ ตั้งค่า default เป็น JSON ที่ import มา
-  onTryAgain,
-  onOkay,
-}: Props) {
+  games = gamesData,
+}: {
+  games?: Game[];
+}) {
+  const router = useRouter(); // ✅ ใช้เปลี่ยนหน้า
+
   return (
     <div className="relative flex flex-col items-center justify-center h-screen bg-gradient-to-b from-purple-400 to-pink-300 text-white px-4">
-      {/* ไอคอน + ชื่อด้านบนซ้าย */}
-<div className="absolute top-3 left-3 flex items-center gap-2">
-  <Club className="w-6 h-6" />
-  <span className="font-serif font-bold text-xl">Boardmatch</span>
-</div>
-
+      
+      {/* ✅ Navbar ด้านบน */}
+      <Navbar />
 
       {/* หัวข้อ */}
-      <h1 className="font-serif text-4xl md:text-4xl tracking-wide mb-6 text-center">
+      <h1 className="font-serif text-4xl md:text-4xl tracking-wide mb-6 text-center mt-20">
         We found your similarity!
       </h1>
 
@@ -65,13 +61,14 @@ export default function FromUrExperiencePage({
       {/* ปุ่ม Try again / OKAY */}
       <div className="absolute bottom-4 right-4 flex gap-2">
         <button
-          onClick={onTryAgain}
+          onClick={() => router.push("/experience")} // ✅ ไปหน้า experience
           className="font-serif bg-yellow-50 text-gray-500 px-5 py-2 rounded-full shadow-md hover:bg-pink-100 transition"
         >
           Try again
         </button>
+
         <button
-          onClick={onOkay}
+          onClick={() => router.push("/")} // ✅ กลับหน้าแรก
           className="font-serif bg-yellow-50 text-gray-500 px-5 py-2 rounded-full shadow-md hover:bg-pink-100 transition"
         >
           It's GOOD 👍
