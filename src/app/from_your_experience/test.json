@@ -1,0 +1,47 @@
+[
+  {
+    "row_id": 1,
+    "boardgame": "Brass: Birmingham",
+    "release_year": 2018,
+    "min_players": 2,
+    "max_players": 4,
+    "avg_rating": 8.575,
+    "num_ratings": 53548,
+    "complexity": 3.87,
+    "minimum_age": 14,
+    "categories": "Age of Reason; Economic; Industry / Manufacturing; Post-Napoleonic; Trains; Transportation",
+    "url": "https://boardgamegeek.com/boardgame/224517/brass-birmingham",
+    "min_playtime": 60,
+    "publishers": "Roxley; Arclight Games; Board Game Rookie; BoardM Factory; CMON Global Limited; Conclave Editora; CoolPlay; CrowD Games; Dexker Games; Funforge; Gém Klub Kft.; Ghenos Games; Giant Roc; Lanlalen; Lord of Boards; Maldito Games; PHALANX; Rebel Sp. z o.o.; TLAMA games; White Goblin Games; 盒拍工作室 Hepa Studio"
+  },
+  {
+    "row_id": 2,
+    "boardgame": "Pandemic Legacy: Season 1",
+    "release_year": 2015,
+    "min_players": 2,
+    "max_players": 4,
+    "avg_rating": 8.512,
+    "num_ratings": 56071,
+    "complexity": 2.83,
+    "minimum_age": 13,
+    "categories": "Environmental; Medical",
+    "url": "https://boardgamegeek.com/boardgame/161936/pandemic-legacy-season-1",
+    "min_playtime": 60,
+    "publishers": "Z-Man Games; Asterion Press; Devir; Filosofia Éditions; Gém Klub Kft.; Hobby Japan; Jolly Thinkers; Korea Boardgames; Lacerta; Lifestyle Boardgames Ltd; MINDOK; Ігромаг"
+  },
+  {
+    "row_id": 3,
+    "boardgame": "Ark Nova",
+    "release_year": 2021,
+    "min_players": 1,
+    "max_players": 4,
+    "avg_rating": 8.539,
+    "num_ratings": 54528,
+    "complexity": 3.79,
+    "minimum_age": 14,
+    "categories": "Animals; Card Game; Economic; Environmental",
+    "url": "https://boardgamegeek.com/boardgame/342942/ark-nova",
+    "min_playtime": 90,
+    "publishers": "Feuerland Spiele; Capstone Games; CMON Global Limited; Cranio Creations; Game Harbor; Gém Klub Kft.; Grok Games; IGAMES; Korea Boardgames; Lautapelit.fi; Ludofy Creative; Maldito Games; MINDOK; MIPL; Portal Games; Regatul Jocurilor; Super Meeple; テンデイズゲームズ (TendaysGames); Tower Tactic Games; White Goblin Games"
+  }
+]
