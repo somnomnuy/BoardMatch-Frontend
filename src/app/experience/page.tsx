@@ -23,7 +23,12 @@ export default function ExperiencePage() {
 			);
 
 			if (!response.ok) {
-				throw new Error(`Network response was not ok: ${response.statusText}`);
+				if (response.statusText == "Not Found") {
+					router.push("/not_found_game");
+					return;
+				} else {
+					throw new Error(`Network response was not ok: ${response.statusText}`);
+				}
 			}
 
 			const fetchedData = await response.json();
@@ -38,7 +43,6 @@ export default function ExperiencePage() {
 			router.push(`/from_your_experience?${queryParams.toString()}`);
 		} catch (error) {
 			console.error("Failed to fetch board games:", error);
-			alert("Failed to find games. Please try again.");
 		}
 	};
 
