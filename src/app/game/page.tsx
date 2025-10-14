@@ -27,7 +27,6 @@ type Question = {
 };
 
 let backendHost = process.env.NEXT_BACKEND_HOST || "http://localhost:5000";
-let boardgamesCataories: string[] = [];
 
 const questions: Question[] = [
 	{
@@ -99,20 +98,6 @@ export default function GamePage() {
 			});
 		}
 	}, [currentIndex, currentQuestion]);
-
-	// ฟังก์ชันดาวน์โหลด JSON
-	const downloadJSON = (answers: any) => {
-		const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(answers, null, 2));
-		const downloadAnchorNode = document.createElement("a");
-		downloadAnchorNode.setAttribute("href", dataStr);
-		downloadAnchorNode.setAttribute("download", "answers.json");
-		document.body.appendChild(downloadAnchorNode);
-		// ** ทริค: หน่วงเวลาเล็กน้อยเพื่อให้เบราว์เซอร์เริ่มดาวน์โหลดก่อนที่จะเปลี่ยนหน้าทันที **
-		setTimeout(() => {
-			downloadAnchorNode.click();
-			downloadAnchorNode.remove();
-		}, 100);
-	};
 
 	// แปลงคำตอบทั้งหมดเป็น JSON format ที่ backend ต้องการ (เหมือนเดิม)
 	const mapAnswersToBackendFormat = (allAnswers: any[]) => {
